@@ -1,60 +1,39 @@
-# RAFA — Multi-Tool Agent Stack
+# openrafa
 
 [English](README.md) · [中文](README.zh-CN.md)
 
-Local workspace that holds the publishable repos for the **RAFA agent stack**: a multi-tool solution (opencode profiles, pi, omp, oh-my-openagents) with one shared skill directory. The public entry point is [opencode-methodology](https://github.com/openrafa/opencode-methodology).
+Focused field notes for running **[OMP (Oh My Pi)](https://oh-my-pi.dev)** as a single, maintainable harness — plus standalone, engineering-grade Agent Skills installable via `npx skills add`.
 
-> **Get started:** one command initializes the whole stack from the openrafa repos:
+## Repositories
 
-```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/openrafa/RAFA/main/get-started.sh)
-```
+| Repository | Purpose | Quick start |
+| --- | --- | --- |
+| [`openrafa/omp-playbook`](https://github.com/openrafa/omp-playbook) | Architecture evolution, single-instance + read-only overlay playbook, `auth-broker` ops, source-verified pitfalls, and sanitized templates. | Read [`docs/playbook.md`](https://github.com/openrafa/omp-playbook/blob/main/docs/playbook.md) |
+| [`openrafa/skills`](https://github.com/openrafa/skills) | Standalone Agent Skills (`web-publish`, `map-image`, `map-view`, `travel-page`) packaged for `npx skills add`. | `npx skills add openrafa/skills` |
 
-Review [`get-started.sh`](get-started.sh) first if you prefer; flags: `--dry-run`, `--skip-omo`, `--shared-wiki`, `--target DIR`.
+## Quick start
 
-## What the stack looks like
-
-```text
-~/.agents/
-├── profiles.yaml            # agentctl — no secrets
-├── skills/                  # common pack
-│   └── humanizer / humanizer-zh
-└── profiles/wiki/skills/    # wiki-* (opt-in: agentctl --profile wiki)
-~/.config/opencode/
-├── commands/  agents/       #   slash commands + personas (command kit)
-├── .scripts/venv-manager.sh #   per-skill Python isolation (skill runtime)
-└── opencode*.json           #   your plugin profiles: clean / omo / super / vanilla
-```
-
-Tools: **opencode** (main coding runtime, profile-driven), **pi** (lightweight agent), **omp** (harness with memory, for notes/wiki/knowledge work), **oh-my-openagents** (orchestration + model routing). Scenario mapping lives in [tool-layering.md](https://github.com/openrafa/opencode-methodology/blob/main/docs/tool-layering.md).
-
-## Repos in this workspace
-
-| Local folder | GitHub remote | Role | Installs into |
-| --- | --- | --- | --- |
-| `opencode-methodology/` | [openrafa/opencode-methodology](https://github.com/openrafa/opencode-methodology) | Hub docs + `agentctl` | `~/.local/bin/agentctl`, `~/.agents/profiles.yaml` |
-| `opencode-command-kit/` | [openrafa/opencode-command-kit](https://github.com/openrafa/opencode-command-kit) | Commands + `/get-started`, **adapted from** [opencode-power-pack](https://github.com/waybarrios/opencode-power-pack) | `~/.config/opencode/` |
-| `opencode-skill-runtime/` | [openrafa/opencode-skill-runtime](https://github.com/openrafa/opencode-skill-runtime) | Python isolation | `~/.config/opencode/.scripts/` |
-| `opencode-wiki-skills/` | [openrafa/opencode-obsidian-wiki](https://github.com/openrafa/opencode-obsidian-wiki) | Wiki skills, **fork of** [AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian); borrows from [Karpathy llm-wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) + [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) | `~/.agents/profiles/wiki/skills/` |
-| `opencode-writing-skills/` | [openrafa/opencode-writing-skills](https://github.com/openrafa/opencode-writing-skills) | Writing skills, **vendored from** [blader/humanizer](https://github.com/blader/humanizer) + [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) | `~/.agents/skills/` |
-
-Orchestration dependency (install upstream, not vendored here): [code-yeongyu/oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent).
-
-## Getting started
-
-1. Run the one-liner above (or [install from scratch](https://github.com/openrafa/opencode-methodology/blob/main/docs/install-from-scratch.md)).
-2. Alternative for skills only — install any bundle into 74+ agent runtimes via the skills CLI:
+Install the skill pack into any compatible runtime:
 
 ```bash
-npx skills add openrafa/opencode-writing-skills          # humanizer pack
-npx skills add openrafa/opencode-obsidian-wiki --skill wiki --skill wiki-ingest   # pick wiki skills à la carte
+# List available skills
+npx skills add openrafa/skills --list
+
+# Install all skills
+npx skills add openrafa/skills
+
+# Install a single skill
+npx skills add openrafa/skills --skill web-publish
 ```
 
-3. Read [tool layering](https://github.com/openrafa/opencode-methodology/blob/main/docs/tool-layering.md) to map tools to scenarios.
-4. Keep live credentials, provider routing, and vault paths in your private config only.
+For the single-instance OMP setup (default zero-MCP baseline, read-only scene overlays, `auth-broker` ops, and troubleshooting), start with [`openrafa/omp-playbook`](https://github.com/openrafa/omp-playbook).
 
-Each subfolder has bilingual READMEs (`README.md` ↔ `README.zh-CN.md`).
+## Principles
 
-## License & credit
+- **Concrete over generic:** Share practices and tools that survived real daily use, not abstract "universal" frameworks.
+- **Swap tools, not sessions or models:** Isolate MCP and skill visibility via read-only `--config` overlays; keep one session history and credential store.
+- **Clean boundaries:** Every published skill does one job, carries no secrets, and stays usable outside this org's playbook.
+
+## License
 
 MIT License — Copyright (c) 2026 [Cyame](https://github.com/Cyame). See [`LICENSE`](LICENSE).
