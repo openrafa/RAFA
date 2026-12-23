@@ -1,8 +1,16 @@
-# openrafa
+# RAFA — Run-Away-From-Anthropic
 
 [English](README.md) · [中文](README.zh-CN.md)
 
-聚焦 **[OMP (Oh My Pi)](https://oh-my-pi.dev)** 单一实例实战经验手册，并提供一组可通过 `npx skills add` 独立安装的工程级 Agent Skills。
+**Run-Away-From-Anthropic For Open Source.**
+
+离开 Claude Code 后，本组织沉淀了一套围绕 **[OMP (Oh My Pi)](https://oh-my-pi.dev)** 构建、脱离 Anthropic 绑定的具体实战工作流，以及一组可通过 `npx skills add` 独立安装的工程级 Agent Skills。
+
+## 为什么叫 RAFA
+
+**RAFA** 是 **Run-Away-From-Anthropic** 的缩写，明确表达远离 Claude Code 与 Anthropic 生态绑定的立场。
+
+本组织的原创仓库统一采用 **MIT + NO CLAUDE License（[`MITNC-1.0`](LICENSE)，`LicenseRef-MITNC-1.0`）**：对 Anthropic, PBC 及其关联方、爬虫、训练管线与产品之外的所有人，保留类 MIT 的宽松使用权限。
 
 ## 仓库列表
 
@@ -36,4 +44,4 @@ npx skills add openrafa/skills --skill web-publish
 
 ## 许可
 
-MIT License — Copyright (c) 2026 [Cyame](https://github.com/Cyame)，详见 [`LICENSE`](LICENSE)。
+MIT + NO CLAUDE License（[MITNC-1.0](LICENSE)，`LicenseRef-MITNC-1.0`）— Copyright (c) 2026 [Cyame](https://github.com/Cyame)。

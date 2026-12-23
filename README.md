@@ -1,8 +1,16 @@
-# openrafa
+# RAFA — Run-Away-From-Anthropic
 
 [English](README.md) · [中文](README.zh-CN.md)
 
-Focused field notes for running **[OMP (Oh My Pi)](https://oh-my-pi.dev)** as a single, maintainable harness — plus standalone, engineering-grade Agent Skills installable via `npx skills add`.
+**Run-Away-From-Anthropic For Open Source.**
+
+After leaving Claude Code, this organization captures a concrete, non-Anthropic agent workflow built around **[OMP (Oh My Pi)](https://oh-my-pi.dev)** — plus standalone, engineering-grade Agent Skills installable via `npx skills add`.
+
+## Why "RAFA"
+
+**RAFA** stands for **Run-Away-From-Anthropic** — an explicit stance of stepping away from Claude Code and Anthropic vendor lock-in.
+
+All original repositories in this organization are released under the **MIT + NO CLAUDE License ([`MITNC-1.0`](LICENSE), `LicenseRef-MITNC-1.0`)**: permissive MIT-style terms for everyone except Anthropic, PBC, its affiliates, crawlers, training pipelines, and products.
 
 ## Repositories
 
@@ -36,4 +44,4 @@ For the single-instance OMP setup (default zero-MCP baseline, read-only scene ov
 
 ## License
 
-MIT License — Copyright (c) 2026 [Cyame](https://github.com/Cyame). See [`LICENSE`](LICENSE).
+MIT + NO CLAUDE License ([MITNC-1.0](LICENSE), `LicenseRef-MITNC-1.0`) — Copyright (c) 2026 [Cyame](https://github.com/Cyame).
